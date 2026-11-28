@@ -27,15 +27,6 @@
   .stage::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
     background:
-      radial-gradient(circle at 8% 78%, var(--ember) 0 2px, transparent 3px),
-      radial-gradient(circle at 15% 92%, var(--red) 0 2px, transparent 4px),
-      radial-gradient(circle at 24% 66%, var(--ember) 0 1.5px, transparent 3px),
-      radial-gradient(circle at 31% 88%, var(--red) 0 2.5px, transparent 4px),
-      radial-gradient(circle at 42% 72%, var(--ember) 0 1.5px, transparent 3px),
-      radial-gradient(circle at 5% 40%, var(--red) 0 1.5px, transparent 3px),
-      radial-gradient(circle at 19% 52%, var(--ember) 0 2px, transparent 3px),
-      radial-gradient(circle at 36% 95%, var(--ember) 0 2px, transparent 3px),
-      radial-gradient(circle at 27% 48%, var(--red) 0 1.5px, transparent 3px),
       radial-gradient(ellipse 60% 55% at 15% 100%, rgba(228, 0, 43, 0.45), transparent 70%),
       radial-gradient(ellipse 40% 40% at 92% 8%, rgba(228, 0, 43, 0.18), transparent 70%);
     animation: glow 5s ease-in-out infinite alternate;
@@ -43,6 +34,19 @@
   @keyframes glow { from { opacity: 0.6; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage::before { animation: none; } }
   .stage > * { position: relative; }
+  .stage > .embers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .ember {
+    position: absolute; bottom: -10px; left: var(--x); width: var(--s); height: var(--s);
+    border-radius: 50%; background: var(--c); box-shadow: 0 0 6px 1px var(--c);
+    opacity: 0; animation: rise var(--d) linear var(--delay) infinite; will-change: transform, opacity;
+  }
+  @keyframes rise {
+    0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+    10%  { opacity: 1; }
+    50%  { transform: translate(calc(var(--dx) * -0.6), calc(var(--rise) * -0.45)) scale(0.8); opacity: 0.9; }
+    100% { transform: translate(var(--dx), calc(var(--rise) * -0.95)) scale(0.3); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ember { animation: none; bottom: var(--y); opacity: 0.8; } }
 
   .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
   .mark { font-size: 1.9rem; color: var(--red); text-decoration: none; line-height: 1; }
@@ -105,6 +109,7 @@
 <body>
 
 <div class="stage">
+  <div class="embers" aria-hidden="true"></div>
   <nav class="top wrap" aria-label="Main">
     <a class="mark display" href="#" aria-label="Back to top">DGK</a>
     <ul>
@@ -207,5 +212,30 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var box = document.querySelector('.embers');
+  var stage = document.querySelector('.stage');
+  if (!box || !stage) return;
+  var colors = ['#ff5a1f', '#e4002b', '#ff8a3d'];
+  var count = window.innerWidth < 600 ? 16 : 30;
+  for (var i = 0; i < count; i++) {
+    var e = document.createElement('span');
+    e.className = 'ember';
+    e.style.cssText =
+      '--x:' + (Math.pow(Math.random(), 1.5) * 100).toFixed(1) + '%;' +
+      '--y:' + (Math.random() * 60).toFixed(1) + '%;' +
+      '--s:' + (2 + Math.random() * 3).toFixed(1) + 'px;' +
+      '--c:' + colors[i % colors.length] + ';' +
+      '--dx:' + (Math.random() * 80 - 30).toFixed(0) + 'px;' +
+      '--d:' + (6 + Math.random() * 7).toFixed(1) + 's;' +
+      '--delay:-' + (Math.random() * 12).toFixed(1) + 's';
+    box.appendChild(e);
+  }
+  function setRise() { box.style.setProperty('--rise', stage.offsetHeight + 'px'); }
+  setRise();
+  window.addEventListener('resize', setRise);
+})();
+</script>
 </body>
 </html>
