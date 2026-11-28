@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duong Gia Khiem – Cloud, DevOps and network projects</title>
+<meta name="description" content="Portfolio of Duong Gia Khiem, final-year Computer Networking student at UIT: Azure DevSecOps pipeline, a hand-built Ceph cluster and a reinforcement learning routing project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f6f8; --surface: #ffffff; --ink: #11222e; --muted: #4c5f6b;
+    --line: #d5dee4; --accent: #0e7c86;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1a21; --surface: #16252e; --ink: #e8eff3; --muted: #9db0bc; --line: #2a3d48; --accent: #4fc3cc; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  main, footer { max-width: 54rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { padding: 4.5rem 1.25rem 2.5rem; max-width: 54rem; margin: 0 auto; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; letter-spacing: -0.02em; font-weight: 600; }
+  .lead { font-size: 1.3rem; max-width: 38rem; margin: 0 0 1rem; }
+  .meta { color: var(--muted); max-width: 38rem; margin: 0 0 1.5rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.5rem; }
+  .btn { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 6px; border: 1.5px solid var(--accent); text-decoration: none; font-weight: 600; }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn.secondary { color: var(--accent); }
+  .flow { width: 100%; height: auto; display: block; }
+  .flow .node { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .flow .node.end { stroke: var(--accent); stroke-width: 2; }
+  .flow text { fill: var(--ink); font: 600 14px "IBM Plex Sans", system-ui, sans-serif; text-anchor: middle; }
+  .flow .sub { fill: var(--muted); font-weight: 400; font-size: 12px; }
+  .flow .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#head); }
+  section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.5rem; margin: 0 0 1.5rem; font-weight: 600; }
+  .project { display: grid; grid-template-columns: 13rem 1fr; gap: 0.5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+  .project:first-of-type { border-top: 0; padding-top: 0; }
+  .project h3 { margin: 0 0 0.35rem; font-size: 1.15rem; font-weight: 600; }
+  .project .stack { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  .project p { margin: 0 0 0.75rem; max-width: 40rem; }
+  .skills { margin: 0; display: grid; grid-template-columns: 13rem 1fr; gap: 0.6rem 2rem; }
+  .skills dt { font-weight: 600; }
+  .skills dd { margin: 0; color: var(--muted); }
+  footer { padding: 2rem 1.25rem 3rem; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.95rem; }
+  @media (max-width: 40rem) {
+    .project, .skills { grid-template-columns: 1fr; gap: 0.25rem; }
+    .skills dt { margin-top: 0.75rem; }
+    header { padding-top: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Duong Gia Khiem</h1>
+  <p class="lead">I build and test the path code takes from a commit to a running, monitored service.</p>
+  <p class="meta">Final-year Computer Networking student at the University of Information Technology (VNU-HCM), AWS Certified Solutions Architect – Associate. Looking for a DevOps, cloud or system internship.</p>
+  <div class="actions">
+    <a class="btn primary" href="#projects">View projects</a>
+    <a class="btn secondary" href="mailto:dgkhiem2005@gmail.com">Email me</a>
+  </div>
+
+  <svg class="flow" viewBox="0 0 760 110" role="img" aria-label="Pipeline from my Azure project: commit on GitHub, security checks, image registry, Kubernetes cluster with ArgoCD, and monitoring.">
+    <defs>
+      <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+      </marker>
+    </defs>
+    <rect class="node" x="1" y="20" width="132" height="64" rx="8"/><text x="67" y="49">Commit</text><text class="sub" x="67" y="68">GitHub</text>
+    <rect class="node" x="157" y="20" width="132" height="64" rx="8"/><text x="223" y="49">Checks</text><text class="sub" x="223" y="68">Snyk, Sonar, Trivy</text>
+    <rect class="node" x="313" y="20" width="132" height="64" rx="8"/><text x="379" y="49">Registry</text><text class="sub" x="379" y="68">ACR</text>
+    <rect class="node end" x="469" y="20" width="132" height="64" rx="8"/><text x="535" y="49">Cluster</text><text class="sub" x="535" y="68">AKS, ArgoCD</text>
+    <rect class="node" x="625" y="20" width="132" height="64" rx="8"/><text x="691" y="49">Monitoring</text><text class="sub" x="691" y="68">Prometheus, Grafana</text>
+    <path class="arrow" d="M133 52 H155"/><path class="arrow" d="M289 52 H311"/><path class="arrow" d="M445 52 H467"/><path class="arrow" d="M601 52 H623"/>
+  </svg>
+</header>
+
+<main>
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div>
+        <h3>Multi-platform news system on Azure</h3>
+        <p class="stack">Azure, Terraform, Kubernetes, GitHub Actions, ArgoCD</p>
+      </div>
+      <div>
+        <p>An Android app, a React site and a Node.js API running on AKS. Terraform provisions the infrastructure and keeps Dev and Prod state separate. GitHub Actions signs in to Azure with passwordless OIDC and blocks builds that fail Snyk, SonarCloud or Trivy checks, and ArgoCD keeps the cluster in sync with Git. Prometheus, Loki and Grafana show what is running.</p>
+        <p><a href="https://github.com/jkay2005/devsecops-monorepo">View the repository</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Distributed storage with Ceph</h3>
+        <p class="stack">Ceph, Linux, HAProxy, Keepalived</p>
+      </div>
+      <div>
+        <p>I deployed a three-node Ceph cluster by hand, without cephadm, with separate public and cluster networks, and provisioned block, file and S3-compatible storage. HAProxy and Keepalived move a virtual IP to a backup gateway; in my tests it failed over in under one second. I also crashed a storage node and the main gateway on purpose to watch the cluster recover.</p>
+        <p><a href="https://github.com/jkay2005/Distributed_Storage">View the repository</a></p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>QoS-aware video routing</h3>
+        <p class="stack">Python, PyTorch, Ryu, OpenFlow, Mininet</p>
+      </div>
+      <div>
+        <p>A Deep Q-Network agent that reroutes video traffic through a Ryu controller with OpenFlow 1.3, aiming to keep video quality high when links are congested. Python scripts measure throughput, latency and packet loss so each run can be compared with a baseline.</p>
+        <p><a href="https://github.com/jkay2005/NT549-QOS-Aware-Routing-Video">View the repository</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Cloud and delivery</dt><dd>Azure (AKS, ACR, Key Vault), AWS fundamentals, Terraform, Docker, Kubernetes, GitHub Actions, ArgoCD, Helm, Kustomize</dd>
+      <dt>Security</dt><dd>Snyk, SonarCloud, Trivy, Checkov, OIDC</dd>
+      <dt>Monitoring</dt><dd>Prometheus, Grafana, Loki</dd>
+      <dt>Linux and networking</dt><dd>Ubuntu Server, Bash, TCP/IP, routing, DNS, DHCP, HAProxy, Keepalived, Ceph</dd>
+      <dt>Programming</dt><dd>Python, PyTorch</dd>
+    </dl>
+  </section>
+
+  <section id="certification">
+    <h2>Certification</h2>
+    <p>AWS Certified Solutions Architect – Associate (SAA-C03), 2026.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:dgkhiem2005@gmail.com">dgkhiem2005@gmail.com</a><br>
+    GitHub: <a href="https://github.com/jkay2005">github.com/jkay2005</a><br>
+    LinkedIn: <a href="https://www.linkedin.com/in/gia-khiem-duong-71b3132b7">linkedin.com/in/gia-khiem-duong-71b3132b7</a></p>
+  </section>
+</main>
+
+<footer>© 2026 Duong Gia Khiem</footer>
+
+</body>
+</html>
