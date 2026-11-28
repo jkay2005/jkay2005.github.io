@@ -3,147 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Duong Gia Khiem – Cloud, DevOps and network projects</title>
+<meta name="color-scheme" content="dark">
+<title>Duong Gia Khiem – DevOps, cloud and system projects</title>
 <meta name="description" content="Portfolio of Duong Gia Khiem, final-year Computer Networking student at UIT: Azure DevSecOps pipeline, a hand-built Ceph cluster and a reinforcement learning routing project.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f3f6f8; --surface: #ffffff; --ink: #11222e; --muted: #4c5f6b;
-    --line: #d5dee4; --accent: #0e7c86;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1a21; --surface: #16252e; --ink: #e8eff3; --muted: #9db0bc; --line: #2a3d48; --accent: #4fc3cc; }
+    --black: #0b0b0c; --panel: #151516; --line: #2c2c30;
+    --white: #ffffff; --muted: #a9a9b0; --red: #e4002b; --ember: #ff5a1f;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  main, footer { max-width: 54rem; margin: 0 auto; padding: 0 1.25rem; }
-  header { padding: 4.5rem 1.25rem 2.5rem; max-width: 54rem; margin: 0 auto; }
-  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; letter-spacing: -0.02em; font-weight: 600; }
-  .lead { font-size: 1.3rem; max-width: 38rem; margin: 0 0 1rem; }
-  .meta { color: var(--muted); max-width: 38rem; margin: 0 0 1.5rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.5rem; }
-  .btn { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 6px; border: 1.5px solid var(--accent); text-decoration: none; font-weight: 600; }
-  .btn.primary { background: var(--accent); color: var(--bg); }
-  .btn.secondary { color: var(--accent); }
-  .flow { width: 100%; height: auto; display: block; }
-  .flow .node { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
-  .flow .node.end { stroke: var(--accent); stroke-width: 2; }
-  .flow text { fill: var(--ink); font: 600 14px "IBM Plex Sans", system-ui, sans-serif; text-anchor: middle; }
-  .flow .sub { fill: var(--muted); font-weight: 400; font-size: 12px; }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body { margin: 0; background: var(--black); color: var(--white); font: 400 1.0625rem/1.65 "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--white); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  .display { font-family: "Anton", "Impact", "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; }
+
+  /* Hero stage with embers */
+  .stage { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 8% 78%, var(--ember) 0 2px, transparent 3px),
+      radial-gradient(circle at 15% 92%, var(--red) 0 2px, transparent 4px),
+      radial-gradient(circle at 24% 66%, var(--ember) 0 1.5px, transparent 3px),
+      radial-gradient(circle at 31% 88%, var(--red) 0 2.5px, transparent 4px),
+      radial-gradient(circle at 42% 72%, var(--ember) 0 1.5px, transparent 3px),
+      radial-gradient(circle at 5% 40%, var(--red) 0 1.5px, transparent 3px),
+      radial-gradient(circle at 19% 52%, var(--ember) 0 2px, transparent 3px),
+      radial-gradient(circle at 36% 95%, var(--ember) 0 2px, transparent 3px),
+      radial-gradient(circle at 27% 48%, var(--red) 0 1.5px, transparent 3px),
+      radial-gradient(ellipse 60% 55% at 15% 100%, rgba(228, 0, 43, 0.45), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 92% 8%, rgba(228, 0, 43, 0.18), transparent 70%);
+    animation: glow 5s ease-in-out infinite alternate;
+  }
+  @keyframes glow { from { opacity: 0.6; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage::before { animation: none; } }
+  .stage > * { position: relative; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .mark { font-size: 1.9rem; color: var(--red); text-decoration: none; line-height: 1; }
+  .top ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+  .top ul a { text-decoration: none; font-weight: 600; }
+  .top ul a:hover { text-decoration: underline; text-decoration-color: var(--red); }
+
+  .hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 3rem; align-items: center; padding-top: 2.5rem; padding-bottom: 4.5rem; }
+  h1 { margin: 0 0 1.5rem; font-size: clamp(3.4rem, 11vw, 7.5rem); line-height: 0.95; }
+  h1 span { display: block; }
+  h1 .outline { color: transparent; -webkit-text-stroke: 2px var(--white); }
+  .lead { font-size: 1.35rem; max-width: 34rem; margin: 0 0 1rem; }
+  .meta { color: var(--muted); max-width: 34rem; margin: 0 0 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn { display: inline-block; padding: 0.65rem 1.4rem; border: 2px solid var(--red); text-decoration: none; font-size: 1.1rem; line-height: 1.3; }
+  .btn.primary { background: var(--red); color: var(--white); }
+  .btn.secondary { border-color: var(--white); }
+  .btn:hover { background: var(--white); border-color: var(--white); color: var(--black); }
+
+  .flow { width: 100%; max-width: 19rem; height: auto; justify-self: center; }
+  .flow .node { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+  .flow .node.end { stroke: var(--red); stroke-width: 2.5; }
+  .flow text { fill: var(--white); font: 600 18px "Barlow", system-ui, sans-serif; text-anchor: middle; }
+  .flow .sub { fill: var(--muted); font-weight: 400; font-size: 13px; }
   .flow .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#head); }
-  section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 1.5rem; margin: 0 0 1.5rem; font-weight: 600; }
-  .project { display: grid; grid-template-columns: 13rem 1fr; gap: 0.5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
-  .project:first-of-type { border-top: 0; padding-top: 0; }
-  .project h3 { margin: 0 0 0.35rem; font-size: 1.15rem; font-weight: 600; }
-  .project .stack { color: var(--muted); font-size: 0.95rem; margin: 0; }
-  .project p { margin: 0 0 0.75rem; max-width: 40rem; }
-  .skills { margin: 0; display: grid; grid-template-columns: 13rem 1fr; gap: 0.6rem 2rem; }
-  .skills dt { font-weight: 600; }
+
+  /* Sections */
+  section { padding: 4rem 0; border-top: 1px solid var(--line); }
+  main section:first-child { border-top: 0; }
+  h2 { font-size: 2.4rem; line-height: 1.1; margin: 0 0 2rem; border-left: 6px solid var(--red); padding-left: 1rem; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--red); padding: 1.5rem; display: flex; flex-direction: column; transition: border-color 0.2s; }
+  .tile:hover { border-color: var(--red); }
+  .tile h3 { font-size: 1.6rem; line-height: 1.15; margin: 0 0 0.35rem; }
+  .tile .stack { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
+  .tile p { margin: 0 0 1rem; }
+  .tile .repo { margin-top: auto; font-weight: 600; }
+
+  .skills { margin: 0; display: grid; grid-template-columns: 15rem 1fr; gap: 1rem 2rem; }
+  .skills dt { font-size: 1.25rem; }
   .skills dd { margin: 0; color: var(--muted); }
-  footer { padding: 2rem 1.25rem 3rem; color: var(--muted); border-top: 1px solid var(--line); font-size: 0.95rem; }
-  @media (max-width: 40rem) {
-    .project, .skills { grid-template-columns: 1fr; gap: 0.25rem; }
-    .skills dt { margin-top: 0.75rem; }
-    header { padding-top: 3rem; }
+
+  .cert { margin: 0; font-size: 1.15rem; }
+  .contact-links { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.5rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; justify-content: space-between; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+  @media (max-width: 52rem) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-bottom: 3rem; }
+    .tiles { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; gap: 0.25rem; }
+    .skills dd { margin-bottom: 0.75rem; }
+    h2 { font-size: 2rem; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Duong Gia Khiem</h1>
-  <p class="lead">I build and test the path code takes from a commit to a running, monitored service.</p>
-  <p class="meta">Final-year Computer Networking student at the University of Information Technology (VNU-HCM), AWS Certified Solutions Architect – Associate. Looking for a DevOps, cloud or system internship.</p>
-  <div class="actions">
-    <a class="btn primary" href="#projects">View projects</a>
-    <a class="btn secondary" href="mailto:dgkhiem2005@gmail.com">Email me</a>
-  </div>
+<div class="stage">
+  <nav class="top wrap" aria-label="Main">
+    <a class="mark display" href="#" aria-label="Back to top">DGK</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certification">Certification</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-  <svg class="flow" viewBox="0 0 760 110" role="img" aria-label="Pipeline from my Azure project: commit on GitHub, security checks, image registry, Kubernetes cluster with ArgoCD, and monitoring.">
-    <defs>
-      <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
-      </marker>
-    </defs>
-    <rect class="node" x="1" y="20" width="132" height="64" rx="8"/><text x="67" y="49">Commit</text><text class="sub" x="67" y="68">GitHub</text>
-    <rect class="node" x="157" y="20" width="132" height="64" rx="8"/><text x="223" y="49">Checks</text><text class="sub" x="223" y="68">Snyk, Sonar, Trivy</text>
-    <rect class="node" x="313" y="20" width="132" height="64" rx="8"/><text x="379" y="49">Registry</text><text class="sub" x="379" y="68">ACR</text>
-    <rect class="node end" x="469" y="20" width="132" height="64" rx="8"/><text x="535" y="49">Cluster</text><text class="sub" x="535" y="68">AKS, ArgoCD</text>
-    <rect class="node" x="625" y="20" width="132" height="64" rx="8"/><text x="691" y="49">Monitoring</text><text class="sub" x="691" y="68">Prometheus, Grafana</text>
-    <path class="arrow" d="M133 52 H155"/><path class="arrow" d="M289 52 H311"/><path class="arrow" d="M445 52 H467"/><path class="arrow" d="M601 52 H623"/>
-  </svg>
-</header>
+  <header class="hero wrap">
+    <div>
+      <h1 class="display"><span class="outline">Duong Gia</span><span>Khiem</span></h1>
+      <p class="lead">I build and test the path code takes from a commit to a running, monitored service.</p>
+      <p class="meta">Final-year Computer Networking student at the University of Information Technology (VNU-HCM), AWS Certified Solutions Architect – Associate. Looking for a DevOps, cloud or system internship.</p>
+      <div class="actions">
+        <a class="btn primary display" href="#projects">View projects</a>
+        <a class="btn secondary display" href="mailto:dgkhiem2005@gmail.com">Email me</a>
+      </div>
+    </div>
 
-<main>
+    <svg class="flow" viewBox="0 0 300 470" role="img" aria-label="Pipeline from my Azure project: commit on GitHub, security checks, image registry, Kubernetes cluster with ArgoCD, and monitoring.">
+      <defs>
+        <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#a9a9b0"/>
+        </marker>
+      </defs>
+      <rect class="node" x="30" y="10" width="240" height="70"/><text x="150" y="42">Commit</text><text class="sub" x="150" y="63">GitHub</text>
+      <rect class="node" x="30" y="105" width="240" height="70"/><text x="150" y="137">Checks</text><text class="sub" x="150" y="158">Snyk, SonarCloud, Trivy</text>
+      <rect class="node" x="30" y="200" width="240" height="70"/><text x="150" y="232">Registry</text><text class="sub" x="150" y="253">ACR</text>
+      <rect class="node end" x="30" y="295" width="240" height="70"/><text x="150" y="327">Cluster</text><text class="sub" x="150" y="348">AKS, ArgoCD</text>
+      <rect class="node" x="30" y="390" width="240" height="70"/><text x="150" y="422">Monitoring</text><text class="sub" x="150" y="443">Prometheus, Grafana</text>
+      <path class="arrow" d="M150 80 V103"/><path class="arrow" d="M150 175 V198"/><path class="arrow" d="M150 270 V293"/><path class="arrow" d="M150 365 V388"/>
+    </svg>
+  </header>
+</div>
+
+<main class="wrap">
   <section id="projects">
-    <h2>Projects</h2>
-
-    <article class="project">
-      <div>
-        <h3>Multi-platform news system on Azure</h3>
+    <h2 class="display">Projects</h2>
+    <div class="tiles">
+      <article class="tile">
+        <h3 class="display">Multi-platform news system on Azure</h3>
         <p class="stack">Azure, Terraform, Kubernetes, GitHub Actions, ArgoCD</p>
-      </div>
-      <div>
         <p>An Android app, a React site and a Node.js API running on AKS. Terraform provisions the infrastructure and keeps Dev and Prod state separate. GitHub Actions signs in to Azure with passwordless OIDC and blocks builds that fail Snyk, SonarCloud or Trivy checks, and ArgoCD keeps the cluster in sync with Git. Prometheus, Loki and Grafana show what is running.</p>
-        <p><a href="https://github.com/jkay2005/devsecops-monorepo">View the repository</a></p>
-      </div>
-    </article>
+        <a class="repo" href="https://github.com/jkay2005/devsecops-monorepo">View the repository</a>
+      </article>
 
-    <article class="project">
-      <div>
-        <h3>Distributed storage with Ceph</h3>
+      <article class="tile">
+        <h3 class="display">Distributed storage with Ceph</h3>
         <p class="stack">Ceph, Linux, HAProxy, Keepalived</p>
-      </div>
-      <div>
         <p>I deployed a three-node Ceph cluster by hand, without cephadm, with separate public and cluster networks, and provisioned block, file and S3-compatible storage. HAProxy and Keepalived move a virtual IP to a backup gateway; in my tests it failed over in under one second. I also crashed a storage node and the main gateway on purpose to watch the cluster recover.</p>
-        <p><a href="https://github.com/jkay2005/Distributed_Storage">View the repository</a></p>
-      </div>
-    </article>
+        <a class="repo" href="https://github.com/jkay2005/Distributed_Storage">View the repository</a>
+      </article>
 
-    <article class="project">
-      <div>
-        <h3>QoS-aware video routing</h3>
+      <article class="tile">
+        <h3 class="display">QoS-aware video routing</h3>
         <p class="stack">Python, PyTorch, Ryu, OpenFlow, Mininet</p>
-      </div>
-      <div>
         <p>A Deep Q-Network agent that reroutes video traffic through a Ryu controller with OpenFlow 1.3, aiming to keep video quality high when links are congested. Python scripts measure throughput, latency and packet loss so each run can be compared with a baseline.</p>
-        <p><a href="https://github.com/jkay2005/NT549-QOS-Aware-Routing-Video">View the repository</a></p>
-      </div>
-    </article>
+        <a class="repo" href="https://github.com/jkay2005/NT549-QOS-Aware-Routing-Video">View the repository</a>
+      </article>
+    </div>
   </section>
 
   <section id="skills">
-    <h2>Skills</h2>
+    <h2 class="display">Skills</h2>
     <dl class="skills">
-      <dt>Cloud and delivery</dt><dd>Azure (AKS, ACR, Key Vault), AWS fundamentals, Terraform, Docker, Kubernetes, GitHub Actions, ArgoCD, Helm, Kustomize</dd>
-      <dt>Security</dt><dd>Snyk, SonarCloud, Trivy, Checkov, OIDC</dd>
-      <dt>Monitoring</dt><dd>Prometheus, Grafana, Loki</dd>
-      <dt>Linux and networking</dt><dd>Ubuntu Server, Bash, TCP/IP, routing, DNS, DHCP, HAProxy, Keepalived, Ceph</dd>
-      <dt>Programming</dt><dd>Python, PyTorch</dd>
+      <dt class="display">Cloud and delivery</dt><dd>Azure (AKS, ACR, Key Vault), AWS fundamentals, Terraform, Docker, Kubernetes, GitHub Actions, ArgoCD, Helm, Kustomize</dd>
+      <dt class="display">Security</dt><dd>Snyk, SonarCloud, Trivy, Checkov, OIDC</dd>
+      <dt class="display">Monitoring</dt><dd>Prometheus, Grafana, Loki</dd>
+      <dt class="display">Linux and networking</dt><dd>Ubuntu Server, Bash, TCP/IP, routing, DNS, DHCP, HAProxy, Keepalived, Ceph</dd>
+      <dt class="display">Programming</dt><dd>Python, PyTorch</dd>
     </dl>
   </section>
 
   <section id="certification">
-    <h2>Certification</h2>
-    <p>AWS Certified Solutions Architect – Associate (SAA-C03), 2026.</p>
+    <h2 class="display">Certification</h2>
+    <p class="cert">AWS Certified Solutions Architect – Associate (SAA-C03), 2026.</p>
   </section>
 
   <section id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:dgkhiem2005@gmail.com">dgkhiem2005@gmail.com</a><br>
-    GitHub: <a href="https://github.com/jkay2005">github.com/jkay2005</a><br>
-    LinkedIn: <a href="https://www.linkedin.com/in/gia-khiem-duong-71b3132b7">linkedin.com/in/gia-khiem-duong-71b3132b7</a></p>
+    <h2 class="display">Contact</h2>
+    <ul class="contact-links">
+      <li>Email: <a href="mailto:dgkhiem2005@gmail.com">dgkhiem2005@gmail.com</a></li>
+      <li>GitHub: <a href="https://github.com/jkay2005">github.com/jkay2005</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/gia-khiem-duong-71b3132b7">linkedin.com/in/gia-khiem-duong-71b3132b7</a></li>
+    </ul>
+    <a class="btn primary display" href="mailto:dgkhiem2005@gmail.com">Email me</a>
   </section>
 </main>
 
-<footer>© 2026 Duong Gia Khiem</footer>
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="https://github.com/jkay2005">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/gia-khiem-duong-71b3132b7">LinkedIn</a></li>
+      <li><a href="mailto:dgkhiem2005@gmail.com">Email</a></li>
+    </ul>
+    <span>© 2026 Duong Gia Khiem</span>
+  </div>
+</footer>
 
 </body>
 </html>
