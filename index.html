@@ -91,6 +91,8 @@
   .skills dd { margin: 0; color: var(--muted); }
 
   .cert { margin: 0; font-size: 1.15rem; }
+  .certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; font-size: 1.15rem; }
+  .tile .when { color: var(--white); font-weight: 600; font-size: 0.95rem; margin: 0 0 0.25rem; }
   .contact-links { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.5rem; }
 
   footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
@@ -115,7 +117,8 @@
     <ul>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#certification">Certification</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -124,7 +127,7 @@
     <div>
       <h1 class="display"><span class="outline">Duong Gia</span><span>Khiem</span></h1>
       <p class="lead">I build and test the path code takes from a commit to a running, monitored service.</p>
-      <p class="meta">Final-year Computer Networking student at the University of Information Technology (VNU-HCM), AWS Certified Solutions Architect – Associate. Looking for a DevOps, cloud or system internship.</p>
+      <p class="meta">Final-year Computer Networking student at the University of Information Technology (VNU-HCM) in Ho Chi Minh City, and AWS Certified Solutions Architect – Associate. Looking for a DevOps, cloud or system internship.</p>
       <div class="actions">
         <a class="btn primary display" href="#projects">View projects</a>
         <a class="btn secondary display" href="mailto:dgkhiem2005@gmail.com">Email me</a>
@@ -153,22 +156,25 @@
     <div class="tiles">
       <article class="tile">
         <h3 class="display">Multi-platform news system on Azure</h3>
+        <p class="when">Major project, February to June 2026</p>
         <p class="stack">Azure, Terraform, Kubernetes, GitHub Actions, ArgoCD</p>
-        <p>An Android app, a React site and a Node.js API running on AKS. Terraform provisions the infrastructure and keeps Dev and Prod state separate. GitHub Actions signs in to Azure with passwordless OIDC and blocks builds that fail Snyk, SonarCloud or Trivy checks, and ArgoCD keeps the cluster in sync with Git. Prometheus, Loki and Grafana show what is running.</p>
+        <p>An Android app, a React site and a Node.js API running on AKS. Terraform provisions the infrastructure and keeps Dev and Prod state separate. GitHub Actions signs in to Azure with passwordless OIDC and blocks builds that fail Snyk, SonarCloud or Trivy checks, and ArgoCD keeps the cluster in sync with Git. Prometheus, Loki and Grafana, with Slack alerts, show what is running.</p>
         <a class="repo" href="https://github.com/jkay2005/devsecops-monorepo">View the repository</a>
       </article>
 
       <article class="tile">
         <h3 class="display">Distributed storage with Ceph</h3>
+        <p class="when">Academic project, February to June 2026</p>
         <p class="stack">Ceph, Linux, HAProxy, Keepalived</p>
-        <p>I deployed a three-node Ceph cluster by hand, without cephadm, with separate public and cluster networks, and provisioned block, file and S3-compatible storage. HAProxy and Keepalived move a virtual IP to a backup gateway; in my tests it failed over in under one second. I also crashed a storage node and the main gateway on purpose to watch the cluster recover.</p>
+        <p>I deployed a three-node Ceph cluster on five virtual machines by hand, without cephadm, with separate public and cluster networks, and provisioned block, file and S3-compatible storage. HAProxy and Keepalived move a virtual IP to a backup gateway; in my tests it failed over in under one second. I also crashed a storage node and the main gateway on purpose to watch the cluster recover, and identified the CephFS metadata bottleneck along the way.</p>
         <a class="repo" href="https://github.com/jkay2005/Distributed_Storage">View the repository</a>
       </article>
 
       <article class="tile">
         <h3 class="display">QoS-aware video routing</h3>
+        <p class="when">Academic project, February to June 2026</p>
         <p class="stack">Python, PyTorch, Ryu, OpenFlow, Mininet</p>
-        <p>A Deep Q-Network agent that reroutes video traffic through a Ryu controller with OpenFlow 1.3, aiming to keep video quality high when links are congested. Python scripts measure throughput, latency and packet loss so each run can be compared with a baseline.</p>
+        <p>An autonomous Software-Defined Networking routing system. A Deep Q-Network agent built in PyTorch reroutes video traffic through a Ryu controller with OpenFlow 1.3, using a reward function based on the ITU-T E-model to keep video quality high during severe congestion. Python scripts benchmark throughput, latency and packet loss.</p>
         <a class="repo" href="https://github.com/jkay2005/NT549-QOS-Aware-Routing-Video">View the repository</a>
       </article>
     </div>
@@ -177,17 +183,27 @@
   <section id="skills">
     <h2 class="display">Skills</h2>
     <dl class="skills">
-      <dt class="display">Cloud and delivery</dt><dd>Azure (AKS, ACR, Key Vault), AWS fundamentals, Terraform, Docker, Kubernetes, GitHub Actions, ArgoCD, Helm, Kustomize</dd>
-      <dt class="display">Security</dt><dd>Snyk, SonarCloud, Trivy, Checkov, OIDC</dd>
-      <dt class="display">Monitoring</dt><dd>Prometheus, Grafana, Loki</dd>
-      <dt class="display">Linux and networking</dt><dd>Ubuntu Server, Bash, TCP/IP, routing, DNS, DHCP, HAProxy, Keepalived, Ceph</dd>
+      <dt class="display">DevOps and CI/CD</dt><dd>Git/GitHub, Docker, Kubernetes, GitHub Actions, ArgoCD, Helm, Kustomize, Terraform</dd>
+      <dt class="display">DevSecOps</dt><dd>Snyk, SonarCloud, Trivy, Checkov, OIDC, Azure RBAC</dd>
+      <dt class="display">Monitoring and logging</dt><dd>Prometheus, Grafana, Loki, Promtail, Slack ChatOps, k6</dd>
+      <dt class="display">Linux and networking</dt><dd>Linux/Ubuntu Server, Bash scripting, TCP/IP, subnetting, routing, DNS, DHCP, firewalls, HAProxy, Keepalived</dd>
+      <dt class="display">Cloud</dt><dd>AWS core services, Microsoft Azure (AKS, ACR, Key Vault)</dd>
       <dt class="display">Programming</dt><dd>Python, PyTorch</dd>
     </dl>
   </section>
 
-  <section id="certification">
-    <h2 class="display">Certification</h2>
-    <p class="cert">AWS Certified Solutions Architect – Associate (SAA-C03), 2026.</p>
+  <section id="education">
+    <h2 class="display">Education</h2>
+    <p class="cert"><strong>University of Information Technology (VNU-HCM)</strong><br>Computer Networking and Data Communication, 2023 to 2027 (expected)<br>GPA: 7.6/10</p>
+  </section>
+
+  <section id="certifications">
+    <h2 class="display">Certifications</h2>
+    <ul class="certs">
+      <li>AWS Certified Solutions Architect – Associate (SAA-C03), 2026</li>
+      <li>TOEIC 4-skills: Listening and Reading 475, Speaking and Writing 250, 2025</li>
+      <li>Introduction to Git and GitHub, 2024</li>
+    </ul>
   </section>
 
   <section id="contact">
@@ -196,6 +212,7 @@
       <li>Email: <a href="mailto:dgkhiem2005@gmail.com">dgkhiem2005@gmail.com</a></li>
       <li>GitHub: <a href="https://github.com/jkay2005">github.com/jkay2005</a></li>
       <li>LinkedIn: <a href="https://www.linkedin.com/in/gia-khiem-duong-71b3132b7">linkedin.com/in/gia-khiem-duong-71b3132b7</a></li>
+      <li>Location: Ho Chi Minh City, Vietnam</li>
     </ul>
     <a class="btn primary display" href="mailto:dgkhiem2005@gmail.com">Email me</a>
   </section>
