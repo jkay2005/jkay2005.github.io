@@ -78,7 +78,7 @@
   main section:first-child { border-top: 0; }
   h2 { font-size: 2.4rem; line-height: 1.1; margin: 0 0 2rem; border-left: 6px solid var(--red); padding-left: 1rem; }
 
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
   .tile { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--red); padding: 1.5rem; display: flex; flex-direction: column; transition: border-color 0.2s; }
   .tile:hover { border-color: var(--red); }
   .tile h3 { font-size: 1.6rem; line-height: 1.15; margin: 0 0 0.35rem; }
@@ -177,6 +177,14 @@
         <p>An autonomous Software-Defined Networking routing system. A Deep Q-Network agent built in PyTorch reroutes video traffic through a Ryu controller with OpenFlow 1.3, using a reward function based on the ITU-T E-model to keep video quality high during severe congestion. Python scripts benchmark throughput, latency and packet loss.</p>
         <a class="repo" href="https://github.com/jkay2005/NT549-QOS-Aware-Routing-Video">View the repository</a>
       </article>
+
+      <article class="tile">
+        <h3 class="display">Asterisk-based IP-PBX system</h3>
+        <p class="when">Academic project, October 2026</p>
+        <p class="stack">Asterisk, FreePBX, SIP, IAX2, RTP, Wireshark</p>
+        <p>I deployed two interconnected FreePBX 16 / Asterisk 18 servers on VMware over a Host-only network, configuring PJSIP and IAX2 extensions, inter-PBX trunks, outbound and inbound routing, Ring Groups, an IVR menu, a Conference Bridge and voicemail. I also captured live traffic in Wireshark to trace B2BUA two-leg SIP signaling, SDP negotiation, call cancellation (CANCEL/487) and RTP audio streams with 0% packet loss.</p>
+        <a class="repo" href="https://github.com/jkay2005/asterisk-ip-pbx-project">View the repository</a>
+      </article>
     </div>
   </section>
 
@@ -189,6 +197,7 @@
       <dt class="display">Linux and networking</dt><dd>Linux/Ubuntu Server, Bash scripting, TCP/IP, subnetting, routing, DNS, DHCP, firewalls, HAProxy, Keepalived</dd>
       <dt class="display">Cloud</dt><dd>AWS core services, Microsoft Azure (AKS, ACR, Key Vault)</dd>
       <dt class="display">Programming</dt><dd>Python, PyTorch</dd>
+      <dt class="display">Linux and networking</dt><dd>Linux/Ubuntu Server, Bash scripting, TCP/IP, subnetting, routing, DNS, DHCP, firewalls, HAProxy, Keepalived, VoIP (SIP/IAX2/RTP), Asterisk, Wireshark</dd>
     </dl>
   </section>
 
